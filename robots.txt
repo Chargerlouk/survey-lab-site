@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chargerlouk.github.io/survey-lab-site/sitemap.xml
