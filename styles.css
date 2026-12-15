@@ -300,7 +300,25 @@ p { margin: 0; }
   padding-left: 1.65rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 10.6c2 1.3 3.4 3 4.6 5.2C9.6 10.4 12.8 6.4 17.4 3.6' fill='none' stroke='%23e2782c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat 0 0.22em / 1.05rem 1.05rem;
 }
+/* The button sits at the foot of every card, level across the row. */
+.tier { grid-template-rows: auto auto auto 1fr auto; }
+.tier .btn { margin-top: 1.4rem; justify-self: stretch; }
+/* What comes on top of a plan: a strip of three notes. */
+.extras {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem;
+  margin-top: 1.6rem; padding: 1.4rem 1.5rem;
+  border: 1px dashed var(--line-2); border-radius: var(--radius); background: var(--paper);
+}
+.extras h3 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.35rem; }
+.extras p { font-size: 0.93rem; color: var(--ink-2); }
+.extras strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .fine { margin-top: 1.25rem; font-size: 0.875rem; color: var(--ink-3); }
+.ask { padding-top: clamp(3rem, 7vw, 5rem); display: grid; gap: 0.9rem; }
+.ask > p, .ask > ul { max-width: 48rem; }
+.ask .section-head { margin-bottom: 0.5rem; }
+.ask p, .ask li { color: var(--ink-2); }
+.ask ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem; }
+.ask a { color: var(--brand-deep); }
 .faq { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .faq dl { margin: 0; max-width: 48rem; border-top: 1px solid var(--line-2); }
 .faq dt { display: flex; gap: 0.85rem; padding-top: 1.35rem; font-size: 1.1rem; }
@@ -341,7 +359,7 @@ p { margin: 0; }
   .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
-  .hero-grid, .docs, .steps { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .docs, .steps, .extras { grid-template-columns: minmax(0, 1fr); }
   .hero-art { max-width: 30rem; }
   .route, .loop-arrow { display: none; }
   .toc { position: static; }
